@@ -1,11 +1,26 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function Counter() {
-  const [count, setCount] = useState(0);
+  // 1. Initialisation de count depuis le localStorage (si existant, sinon 0)
+  const [count, setCount] = useState(() => {
+    const sauvegarde = localStorage.getItem('mon_compteur_valeur');
+    return sauvegarde !== null ? parseInt(sauvegarde, 10) : 0;
+  });
+
   const [step, setStep] = useState(1);
   const [message, setMessage] = useState('No clicks yet');
   const [totalClics, setTotalClics] = useState(0);
   const [historique, setHistorique] = useState([]);
+
+  // 2. EFFET A : synchroniser le titre de l'onglet du navigateur
+  useEffect(() => {
+    document.title = 'Compteur : ' + count;
+  }, [count]); // ne se relance que si count change
+
+  // 3. EFFET B : sauvegarde automatique dans le localStorage
+  useEffect(() => {
+    localStorage.setItem('mon_compteur_valeur', count.toString());
+  }, [count]);
 
   // Incrémenter
   const handleIncrement = () => {
@@ -81,7 +96,6 @@ export default function Counter() {
         {historique.length > 0 && (
           <p>
             <strong>History :</strong> {historique.join(', ')}
-            
           </p>
         )}
       </div>

@@ -8,7 +8,7 @@ const userRoutes = require('./routes/userRoutes');
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 3000;
 
 // Middleware to parse incoming JSON request bodies
 app.use(express.json());
